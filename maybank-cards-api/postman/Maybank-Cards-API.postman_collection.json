@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Maybank Cards API",
+    "description": "Cards IT — Java Backend Interview Assignment. Base URL: {{baseUrl}} (default http://localhost:8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "1. Create Card (INSERT)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/cards", "host": ["{{baseUrl}}"], "path": ["api", "v1", "cards"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4111111111111111\",\n  \"cardholderName\": \"Monty Bhole\",\n  \"cardType\": \"VISA\",\n  \"creditLimit\": 15000.00,\n  \"status\": \"ACTIVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Update Card (UPDATE)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/cards/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "cards", "1"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4111111111111111\",\n  \"cardholderName\": \"Monty Bhole\",\n  \"cardType\": \"VISA\",\n  \"creditLimit\": 25000.00,\n  \"status\": \"BLOCKED\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Get Card by ID (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/v1/cards/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "cards", "1"] }
+      }
+    },
+    {
+      "name": "4. Get Cards with Pagination (10 per page)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/cards?page=0",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "cards"],
+          "query": [{ "key": "page", "value": "0", "description": "0-based page index; each page returns 10 records" }]
+        }
+      }
+    },
+    {
+      "name": "5. Nested 3rd-Party API Call",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/external/posts/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "external", "posts", "1"]
+        },
+        "description": "Postman -> this API -> JSONPlaceholder (https://jsonplaceholder.typicode.com/posts/1) -> wrapped response"
+      }
+    },
+    {
+      "name": "6. Validation Error Example (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/cards", "host": ["{{baseUrl}}"], "path": ["api", "v1", "cards"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"123\",\n  \"cardholderName\": \"\",\n  \"cardType\": \"VISA\",\n  \"creditLimit\": -1\n}"
+        }
+      }
+    }
+  ]
+}
